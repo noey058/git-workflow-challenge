@@ -81,7 +81,14 @@ class Stock:
     def get_summary(self):
         items: dict[str, int] = {}
 
-        # YOUR CODE HERE.
+        for event in self.events:
+            if isinstance(event, ItemAdded):
+                items[event.name] = items.get(event.name, 0) + 1
+            elif isinstance(event, ItemRemoved):
+                if event.name in items:
+                    items[event.name] -= 1
+                    if items[event.name] <= 0:
+                        del items[event.name]
     
         return items
 
